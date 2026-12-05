@@ -65,6 +65,8 @@ docker run --rm -v "$PWD":/app -w /app ghcr.io/typo3/core-testing-php85:latest c
 docker run --rm -v "$PWD":/app -w /app ghcr.io/typo3/core-testing-php85:latest composer qa
 ```
 
+`composer qa` runs php-cs-fixer (dry run), PHPStan (level max) and the unit tests. The tests build e-invoices from sample orders, validate them against the schema and check amounts, payment means and the 0 % rule.
+
 Validate a generated PDF (PDF/A-3 and EN 16931) with the [Mustang](https://github.com/ZUGFeRD/mustangproject) CLI:
 
 ```

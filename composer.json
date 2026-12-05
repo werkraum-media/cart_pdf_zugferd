@@ -68,7 +68,8 @@
         "test": ".Build/bin/phpunit -c Build/phpunit.xml.dist",
         "qa": [
             "@cgl",
-            "@phpstan"
+            "@phpstan",
+            "@test"
         ]
     }
 }
