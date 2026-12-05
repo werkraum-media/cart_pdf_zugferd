@@ -1,0 +1,17 @@
+services:
+  _defaults:
+    autowire: true
+    autoconfigure: true
+    public: false
+
+  WerkraumMedia\CartPdfZugferd\:
+    resource: '../Classes/*'
+    exclude:
+      - '../Classes/Configuration/Settings.php'
+      - '../Classes/Builder/Totals.php'
+      - '../Classes/Event/*'
+
+  WerkraumMedia\CartPdfZugferd\Service\ZugferdDocumentRenderService:
+    decorates: Extcode\CartPdf\Service\PdfService
+    arguments:
+      $inner: '@.inner'

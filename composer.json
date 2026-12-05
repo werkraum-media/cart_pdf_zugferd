@@ -1,0 +1,74 @@
+{
+    "name": "werkraummedia/cart-pdf-zugferd",
+    "type": "typo3-cms-extension",
+    "description": "ZUGFeRD e-invoices (EN 16931, PDF/A-3) for the invoice PDFs of extcode/cart-pdf",
+    "license": "GPL-2.0-or-later",
+    "keywords": [
+        "TYPO3 CMS",
+        "Shopping Cart",
+        "cart",
+        "ZUGFeRD",
+        "Factur-X",
+        "e-invoice"
+    ],
+    "authors": [
+        {
+            "name": "werkraum media",
+            "homepage": "https://werkraum-media.de"
+        }
+    ],
+    "support": {
+        "issues": "https://github.com/werkraum-media/cart_pdf_zugferd/issues",
+        "source": "https://github.com/werkraum-media/cart_pdf_zugferd"
+    },
+    "require": {
+        "php": "~8.2.0 || ~8.3.0 || ~8.4.0 || ~8.5.0",
+        "extcode/cart": "^12.8",
+        "extcode/cart-pdf": "^9.0",
+        "horstoeko/zugferd": "^1.0",
+        "typo3/cms-core": "^14.3",
+        "typo3/cms-extbase": "^14.3"
+    },
+    "require-dev": {
+        "friendsofphp/php-cs-fixer": "^3.59",
+        "phpstan/phpstan": "^2.1",
+        "typo3/testing-framework": "^9.3"
+    },
+    "autoload": {
+        "psr-4": {
+            "WerkraumMedia\\CartPdfZugferd\\": "Classes"
+        }
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "WerkraumMedia\\CartPdfZugferd\\Tests\\": "Tests"
+        }
+    },
+    "config": {
+        "bin-dir": ".Build/bin",
+        "vendor-dir": ".Build/vendor",
+        "allow-plugins": {
+            "typo3/cms-composer-installers": true,
+            "typo3/class-alias-loader": true,
+            "sbuerk/typo3-cmscomposerinstallers-testingframework-bridge": true
+        },
+        "lock": false,
+        "sort-packages": true
+    },
+    "extra": {
+        "typo3/cms": {
+            "extension-key": "cart_pdf_zugferd",
+            "web-dir": ".Build/public"
+        }
+    },
+    "scripts": {
+        "cgl": ".Build/bin/php-cs-fixer fix --dry-run --diff",
+        "cgl:fix": ".Build/bin/php-cs-fixer fix",
+        "phpstan": ".Build/bin/phpstan analyse --no-progress --memory-limit 1G",
+        "test": ".Build/bin/phpunit -c Build/phpunit.xml.dist",
+        "qa": [
+            "@cgl",
+            "@phpstan"
+        ]
+    }
+}

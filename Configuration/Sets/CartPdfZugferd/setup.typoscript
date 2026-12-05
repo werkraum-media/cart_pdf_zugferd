@@ -1,0 +1,46 @@
+plugin.tx_cartpdf {
+    invoicePdf {
+        # PDF/A requires embedded fonts; pdfahelvetica ships with TCPDF and has
+        # the metrics of Helvetica, the default font of cart_pdf.
+        font = pdfahelvetica
+
+        zugferd {
+            enable = 1
+
+            # Orders with a position at 0 % VAT (e.g. multi-purpose vouchers,
+            # not subject to VAT) keep the plain PDF: EN 16931 does not allow
+            # "not subject to VAT" next to other VAT categories.
+            skipWhenZeroRate = 1
+
+            seller {
+                name =
+                street =
+                zip =
+                city =
+                country = DE
+                vatId =
+                taxNumber =
+                registration =
+                contactName =
+                phone =
+                email =
+                iban =
+                bic =
+            }
+
+            # UNTDID 4461 code per payment provider of cart; "default" for
+            # payments without provider (e.g. prepayment). 58 = SEPA credit
+            # transfer (with the IBAN of the seller), 54 = credit card,
+            # 68 = online payment service.
+            paymentMeans {
+                default = 58
+                GIROSOLUTION_CREDITCARD = 54
+                GIROSOLUTION_PAYPAL = 68
+            }
+
+            # Due date of unpaid invoices: invoice date plus these days.
+            dueDays = 14
+            paymentTerms =
+        }
+    }
+}

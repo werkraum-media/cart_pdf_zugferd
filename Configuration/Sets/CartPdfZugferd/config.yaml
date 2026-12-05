@@ -1,0 +1,4 @@
+name: werkraummedia/cart-pdf-zugferd
+label: 'Shopping Cart - Cart Pdf - ZUGFeRD e-invoice'
+dependencies:
+  - extcode/cart-pdf-invoice-pdf
